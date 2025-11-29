@@ -1,0 +1,11 @@
+PUSH 1
+JMP END
+
+# bloco morto
+PUSH 999
+PRINT
+
+END:
+PUSH 2
+PRINT
+HALT
