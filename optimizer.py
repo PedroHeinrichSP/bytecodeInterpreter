@@ -451,13 +451,13 @@ def optimize_program(
     prog_copy = [list(instr) for instr in program]
     labels_copy = dict(labels)
 
-    blocks = build_basic_blocks(prog_copy, labels_copy)
-    build_cfg(blocks, prog_copy, labels_copy)
-    blocks = remove_unreachable_blocks(blocks)
-
     # propagação de constantes por bloco
     for b in blocks:
         propagate_constants_in_block(b)
+
+    blocks = build_basic_blocks(prog_copy, labels_copy)
+    build_cfg(blocks, prog_copy, labels_copy)
+    blocks = remove_unreachable_blocks(blocks)
 
     new_program, new_labels = rebuild_program_from_blocks(blocks, labels_copy)
     return new_program, new_labels, blocks
